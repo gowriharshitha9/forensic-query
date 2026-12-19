@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.citation-highlight {
+  background-color: #FEF08A;
+  color: #1E293B;
+  border-radius: 3px;
+  padding: 1px 2px;
+  box-shadow: 0 0 0 1px rgba(202, 138, 4, 0.28);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.citation-highlight-active {
+  animation: highlightPulse 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes highlightPulse {
+  0% {
+    background-color: #FDE047;
+    box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.35);
+  }
+  100% {
+    background-color: #FEF08A;
+    box-shadow: 0 0 0 1px rgba(202, 138, 4, 0.28);
+  }
+}
+
+/* Subtle crisp archival scrollbars */
+.archival-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.archival-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.archival-scroll::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.archival-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #94A3B8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .citation-highlight-active {
+    animation: none;
+  }
+}

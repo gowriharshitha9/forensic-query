@@ -1,0 +1,6 @@
+{
+  "name": "ForensicQuery",
+  "description": "FOR06 evidence-grounded RAG investigation assistant with verbatim citations, cross-document contradiction detection, and strict abstention guardrails.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
